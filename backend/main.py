@@ -1,4 +1,4 @@
-from backend.database.init_db import initialize_database
+from backend.database.init_db import create_tables
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI
@@ -19,7 +19,7 @@ app = FastAPI(
 )
 @app.on_event("startup")
 def startup_event():
-    initialize_database()
+    create_tables()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
