@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pedalpredict | Smart Mobility Intelligence</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,
+    <svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>
+    <text y=%22.9em%22 font-size=%2290%22>🚲</text>
+    </svg>">
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- ONE-TIME OPENING ANIMATION -->
+    <div id="openingAnimation" class="opening-animation" aria-label="Pedalpredict bicycle introduction">
+        <div class="opening-road"></div>
+        <div class="opening-bike" aria-hidden="true"><svg viewBox="0 0 150 76"><circle cx="28" cy="50" r="22"/><circle cx="119" cy="50" r="22"/><path d="M28 50 L58 17 L82 50 L28 50 L72 50 L119 50 L94 14 L58 17 M94 14 L112 14"/><circle cx="78" cy="7" r="6"/><path d="M76 14 L58 17 L69 34 L85 39 L94 14"/></svg></div>
+        <p>SMART MOBILITY. SMARTER MOVEMENT.</p>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <main id="landingPage" class="intro-page">
+        <div class="theme-control intro-theme"><button class="theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Toggle light and dark mode">☾</button></div>
+        <section class="intro-hero" id="home">
+            <div class="intro-cyclist" aria-hidden="true">
+                <svg viewBox="0 0 180 120" role="img" aria-label="Animated stick figure riding a bicycle">
+                    <circle cx="38" cy="87" r="23"/><circle cx="132" cy="87" r="23"/>
+                    <path d="M38 87 L68 48 L94 87 L38 87 L76 87 L132 87 L106 42 L68 48 M94 87 L106 42 L124 42"/>
+                    <circle cx="84" cy="15" r="10"/><path d="M81 27 L68 48 L92 55 L106 42 M68 48 L51 35 M92 55 L105 68"/>
+                </svg>
+            </div>
+            <div class="intro-copy">
+                <p class="eyebrow">SMART MOBILITY INTELLIGENCE</p>
+                <h1 class="brand-title">Pedalpredict</h1>
+                <p class="brand-subtitle">Smart Mobility Intelligence</p>
+                <p class="intro-description">Turn bike-sharing data into clearer demand forecasts, smarter capacity decisions, and better mobility insights.</p>
+                <button class="primary-action" id="exploreButton">Get Started <span>→</span></button>
+            </div>
+            <div class="intro-orbit orbit-a"></div><div class="intro-orbit orbit-b"></div>
+        </section>
+    </main>
+
+    <!-- STAKEHOLDER SELECTION -->
+    <main id="stakeholderPage" class="stakeholder-page hidden">
+        <div class="theme-control"><button class="theme-toggle theme-toggle-secondary" id="themeToggleSecondary" aria-label="Switch color theme" title="Toggle light and dark mode">☾</button></div>
+        <div class="stakeholder-heading"><p class="eyebrow">PEDALPREDICT WORKSPACE</p><h1>Choose Your Role</h1><p>Select your role to access your dashboard.</p></div>
+        <div class="role-grid">
+            <button class="role-card" data-role="admin"><span class="role-icon">⌘</span><strong>Admin</strong><span>Project overview, analytics and developer information</span><b>Open Dashboard →</b></button>
+            <button class="role-card" data-role="operator"><span class="role-icon">⌁</span><strong>Bike Rental Operator</strong><span>Demand prediction, simulations and capacity planning</span><b>Open Dashboard →</b></button>
+            <button class="role-card" data-role="manager"><span class="role-icon">▥</span><strong>Manager</strong><span>Performance insights, monitoring and prediction history</span><b>Open Dashboard →</b></button>
+        </div>
+    </main>
+
+    <!-- DASHBOARD -->
+    <main id="dashboard" class="dashboard hidden">
+        <div class="dashboard-topbar">
+            <button class="back-button" id="backToRoles">← Stakeholder Selection</button>
+            <div class="dashboard-brand">Pedalpredict <span id="activeRoleLabel">Dashboard</span></div>
+            <button class="theme-toggle" id="themeToggleDashboard" aria-label="Switch color theme" title="Toggle light and dark mode">☾</button>
+        </div>
+        <nav class="workspace-nav" id="workspaceNav" aria-label="Dashboard sections"></nav>
+
+
+        <!-- 1. OVERVIEW PAGE -->
+        <section class="dashboard-page active" id="overview">
+
+            <div class="dashboard-heading">
+
+                <p class="page-label">
+                    SMART MOBILITY PLATFORM
+                </p>
+
+                <h1>Dashboard Overview</h1>
+
+                <p>
+                    Monitor bike-sharing demand and explore mobility insights.
+                </p>
+
+            </div>
+
+
+            <!-- OVERVIEW STATISTICS -->
+            <div class="overview-grid">
+
+                <div class="overview-card">
+
+                    <p>Total Predictions</p>
+
+                    <h2 id="totalPredictions">--</h2>
+
+                    <span>Recorded predictions</span>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <p>Latest Predicted Demand</p>
+
+                    <h2 id="latestDemand">--</h2>
+
+                    <span id="latestPredictionType">
+                        Waiting for data
+                    </span>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <p>Capacity Required</p>
+
+                    <h2 id="requiredCapacity">--</h2>
+
+                    <span id="capacityDescription">
+                        Waiting for prediction
+                    </span>
+
+                </div>
+
+
+                <div class="overview-card">
+
+                    <p>Demand Pattern</p>
+
+                    <h2 id="demandPattern">--</h2>
+
+                    <span id="patternDescription">
+                        Based on demand analysis
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- WELCOME SECTION -->
+            <div class="overview-welcome">
+
+                <h2>Welcome to Pedalpredict</h2>
+
+                <p>
+                    Use machine learning to forecast bike-sharing demand,
+                    understand demand patterns, and support smarter
+                    capacity planning.
+                </p>
+
+            </div>
+
+
+            <!-- Overview: Demand Trends -->
+            <div class="overview-extra-grid">
+
+                <div class="overview-panel demand-trends-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-eyebrow">DEMAND ANALYSIS</span>
+                            <h2>Demand Trends</h2>
+                            <p>Explore your latest saved prediction records.</p>
+                        </div>
+                    </div>
+
+                    <div id="overviewTrendChart" class="overview-trend-chart">
+                        <p class="chart-placeholder">Loading demand trends...</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Predictions -->
+                <div class="overview-panel recent-predictions-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="section-eyebrow">RECENT ACTIVITY</span>
+                            <h2>Recent Predictions</h2>
+                            <p>Your latest saved prediction records.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview-table-wrapper">
+
+                        <table class="overview-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Demand</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="overviewRecentTable">
+                                <tr>
+                                    <td colspan="3">Loading predictions...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quick Actions -->
+            <div class="overview-panel quick-actions-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-eyebrow">GET STARTED</span>
+                        <h2>Quick Actions</h2>
+                        <p>Access the main Pedalpredict features.</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions-grid">
+
+                    <button class="quick-action-card" onclick="showDashboardPage('prediction')">
+                        <span class="quick-action-icon">↗</span>
+                        <strong>Hourly Prediction</strong>
+                        <span>Forecast bike demand for a selected hour.</span>
+                    </button>
+
+                    <button class="quick-action-card" onclick="showDashboardPage('prediction')">
+                        <span class="quick-action-icon">◷</span>
+                        <strong>Daily Prediction</strong>
+                        <span>Estimate total demand for a selected day.</span>
+                    </button>
+
+                    <button class="quick-action-card" onclick="showDashboardPage('analytics')">
+                        <span class="quick-action-icon">▥</span>
+                        <strong>View Analytics</strong>
+                        <span>Explore demand patterns and prediction history.</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- 2. PREDICTION PAGE -->
+        <section class="dashboard-page" id="prediction">
+
+            <div class="dashboard-heading">
+
+                <p class="page-label">
+                    MACHINE LEARNING
+                </p>
+
+                <h1>Demand Prediction</h1>
+
+                <p>
+                    Forecast bike-sharing demand using machine learning.
+                </p>
+
+            </div>
+
+
+            <!-- HOURLY PREDICTION -->
+            <div class="prediction-cards-grid">
+
+                <div class="prediction-panel">
+
+                    <h2>Hourly Demand Prediction</h2>
+
+                    <p>
+                        Predict the expected bike-sharing demand for a selected hour.
+                    </p>
+
+
+                    <!-- DATE -->
+                    <div class="form-group">
+
+                        <label for="predictionDate">
+                            Select Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="predictionDate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- HOUR -->
+                    <div class="form-group">
+
+                        <label for="predictionHour">
+                            Select Hour
+                        </label>
+
+                        <select id="predictionHour" required>
+
+                            <option value="0">00:00</option>
+                            <option value="1">01:00</option>
+                            <option value="2">02:00</option>
+                            <option value="3">03:00</option>
+                            <option value="4">04:00</option>
+                            <option value="5">05:00</option>
+                            <option value="6">06:00</option>
+                            <option value="7">07:00</option>
+                            <option value="8" selected>08:00</option>
+                            <option value="9">09:00</option>
+                            <option value="10">10:00</option>
+                            <option value="11">11:00</option>
+                            <option value="12">12:00</option>
+                            <option value="13">13:00</option>
+                            <option value="14">14:00</option>
+                            <option value="15">15:00</option>
+                            <option value="16">16:00</option>
+                            <option value="17">17:00</option>
+                            <option value="18">18:00</option>
+                            <option value="19">19:00</option>
+                            <option value="20">20:00</option>
+                            <option value="21">21:00</option>
+                            <option value="22">22:00</option>
+                            <option value="23">23:00</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- WORKING DAY -->
+                    <div class="form-group">
+
+                        <label for="predictionWorkingday">
+                            Day Type
+                        </label>
+
+                        <select id="predictionWorkingday" required>
+
+                            <option value="true" selected>
+                                Working Day
+                            </option>
+
+                            <option value="false">
+                                Non-Working Day
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- WEATHER MODE -->
+                    <div class="form-group">
+
+                        <label for="hourlyWeatherMode">
+                            Weather Information
+                        </label>
+
+                        <select id="hourlyWeatherMode">
+
+                            <option value="automatic" selected>
+                                Automatic Weather
+                            </option>
+
+                            <option value="manual">
+                                Manual Weather
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- AUTOMATIC WEATHER PREVIEW FOR SELECTED DATE + HOUR -->
+                    <section id="hourlyWeatherPreview" class="weather-preview hidden" aria-live="polite">
+                        <div class="weather-preview-heading">
+                            <div>
+                                <h3>Weather for Selected Date &amp; Time</h3>
+                                <p id="hourlyWeatherStatus">Select a date and hour to load weather details.</p>
+                            </div>
+                            <span class="weather-source-badge" id="hourlyWeatherSource">Automatic</span>
+                        </div>
+                        <div class="weather-metrics">
+                            <div class="weather-metric"><span>Temperature</span><strong id="hourlyWeatherTemperature">—</strong></div>
+                            <div class="weather-metric"><span>Humidity</span><strong id="hourlyWeatherHumidity">—</strong></div>
+                            <div class="weather-metric"><span>Wind Speed</span><strong id="hourlyWeatherWind">—</strong></div>
+                            <div class="weather-metric"><span>Condition</span><strong id="hourlyWeatherCondition">—</strong></div>
+                        </div>
+                    </section>
+
+                    <!-- MANUAL WEATHER INPUTS -->
+                    <div id="hourlyManualWeather" class="manual-weather hidden">
+
+                        <h3>Enter Weather Details</h3>
+
+                        <div class="form-group">
+
+                            <label for="hourlyTemperature">
+                                Temperature (°C)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="hourlyTemperature"
+                                step="any"
+                                placeholder="Enter temperature"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="hourlyHumidity">
+                                Humidity (%)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="hourlyHumidity"
+                                min="0"
+                                max="100"
+                                step="any"
+                                placeholder="Enter humidity"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="hourlyWindSpeed">
+                                Wind Speed
+                            </label>
+
+                            <input
+                                type="number"
+                                id="hourlyWindSpeed"
+                                min="0"
+                                step="any"
+                                placeholder="Enter wind speed"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="hourlyWeatherSituation">
+                                Weather Situation
+                            </label>
+
+                            <select id="hourlyWeatherSituation">
+
+                                <option value="1">
+                                    1 - Clear / Few Clouds
+                                </option>
+
+                                <option value="2">
+                                    2 - Mist / Cloudy
+                                </option>
+
+                                <option value="3">
+                                    3 - Light Rain / Snow
+                                </option>
+
+                                <option value="4">
+                                    4 - Heavy Rain / Snow
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HOURLY PREDICTION BUTTON -->
+                    <button class="nav-button" id="predictButton">
+                        Predict Hourly Demand
+                    </button>
+
+
+                    <!-- HOURLY RESULT -->
+                    <div id="predictionResult">
+
+                        <h2 id="predictedResult">--</h2>
+
+                        <p id="predictionMessage">
+                            Your hourly prediction will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DAILY PREDICTION -->
+                <div class="prediction-panel">
+
+                    <h2>Daily Demand Prediction</h2>
+
+                    <p>
+                        Predict the total expected bike-sharing demand for an entire day.
+                    </p>
+
+
+                    <!-- DATE -->
+                    <div class="form-group">
+
+                        <label for="dailyPredictionDate">
+                            Select Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dailyPredictionDate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- WORKING DAY -->
+                    <div class="form-group">
+
+                        <label for="dailyPredictionWorkingday">
+                            Day Type
+                        </label>
+
+                        <select id="dailyPredictionWorkingday" required>
+
+                            <option value="true" selected>
+                                Working Day
+                            </option>
+
+                            <option value="false">
+                                Non-Working Day
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- WEATHER MODE -->
+                    <div class="form-group">
+
+                        <label for="dailyWeatherMode">
+                            Weather Information
+                        </label>
+
+                        <select id="dailyWeatherMode">
+
+                            <option value="automatic" selected>
+                                Automatic Weather
+                            </option>
+
+                            <option value="manual">
+                                Manual Weather
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- AUTOMATIC WEATHER SUMMARY FOR SELECTED DATE -->
+                    <section id="dailyWeatherPreview" class="weather-preview hidden" aria-live="polite">
+                        <div class="weather-preview-heading">
+                            <div>
+                                <h3>Weather Summary for Selected Date</h3>
+                                <p id="dailyWeatherStatus">Select a date to load its weather summary.</p>
+                            </div>
+                            <span class="weather-source-badge" id="dailyWeatherSource">Automatic</span>
+                        </div>
+                        <div class="weather-metrics">
+                            <div class="weather-metric"><span>Average Temperature</span><strong id="dailyWeatherTemperature">—</strong></div>
+                            <div class="weather-metric"><span>Average Humidity</span><strong id="dailyWeatherHumidity">—</strong></div>
+                            <div class="weather-metric"><span>Average Wind Speed</span><strong id="dailyWeatherWind">—</strong></div>
+                            <div class="weather-metric"><span>Most Common Condition</span><strong id="dailyWeatherCondition">—</strong></div>
+                        </div>
+                        <p class="weather-preview-note">Summary of the hourly weather records used by the daily prediction.</p>
+                    </section>
+
+                    <!-- MANUAL WEATHER INPUTS -->
+                    <div id="dailyManualWeather" class="manual-weather hidden">
+
+                        <h3>Enter Weather Details</h3>
+
+                        <div class="form-group">
+
+                            <label for="dailyTemperature">
+                                Temperature (°C)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="dailyTemperature"
+                                step="any"
+                                placeholder="Enter temperature"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="dailyHumidity">
+                                Humidity (%)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="dailyHumidity"
+                                min="0"
+                                max="100"
+                                step="any"
+                                placeholder="Enter humidity"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="dailyWindSpeed">
+                                Wind Speed
+                            </label>
+
+                            <input
+                                type="number"
+                                id="dailyWindSpeed"
+                                min="0"
+                                step="any"
+                                placeholder="Enter wind speed"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="dailyWeatherSituation">
+                                Weather Situation
+                            </label>
+
+                            <select id="dailyWeatherSituation">
+
+                                <option value="1">
+                                    1 - Clear / Few Clouds
+                                </option>
+
+                                <option value="2">
+                                    2 - Mist / Cloudy
+                                </option>
+
+                                <option value="3">
+                                    3 - Light Rain / Snow
+                                </option>
+
+                                <option value="4">
+                                    4 - Heavy Rain / Snow
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DAILY PREDICTION BUTTON -->
+                    <button class="nav-button" id="dailyPredictButton">
+                        Predict Daily Demand
+                    </button>
+
+
+                    <!-- DAILY RESULT -->
+                    <div id="dailyPredictionResult">
+
+                        <h2 id="dailyPredictedResult">--</h2>
+
+                        <p id="dailyPredictionMessage">
+                            Your daily prediction will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CAPACITY PLANNING -->
+            <div class="prediction-extra-panel" id="capacityPlanning">
+
+                <div class="extra-panel-heading">
+                    <span class="page-label">RESOURCE PLANNING</span>
+                    <h2>Capacity Planning</h2>
+                    <p>Calculate the recommended bike capacity using predicted demand and a safety buffer.</p>
+                </div>
+
+                <div class="capacity-form-grid">
+
+                    <div class="form-group">
+                        <label for="capacityDemand">Predicted Demand</label>
+                        <input type="number" id="capacityDemand"
+                            min="0" step="any" placeholder="Enter predicted demand">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacityBuffer">Safety Buffer (%)</label>
+                        <input type="number" id="capacityBuffer"
+                            min="0" max="100" step="any" value="20">
+                    </div>
+
+                </div>
+
+                <button class="nav-button" id="capacityCalculateButton">
+                    Calculate Recommended Capacity
+                </button>
+
+                <div class="capacity-result" id="capacityResult" aria-live="polite">
+                    <p>Your recommended capacity will appear here.</p>
+                </div>
+
+            </div>
+
+
+            <!-- WHAT-IF SIMULATION -->
+            <div class="prediction-extra-panel" id="whatIfSimulation">
+
+                <div class="extra-panel-heading">
+                    <span class="page-label">SCENARIO ANALYSIS</span>
+                    <h2>What-if Simulation</h2>
+                    <p>Explore how different weather conditions affect predicted bike demand.</p>
+                </div>
+
+                <div class="capacity-form-grid">
+
+                    <div class="form-group">
+                        <label for="whatIfDate">Prediction Date</label>
+                        <input type="date" id="whatIfDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatIfHour">Hour</label>
+                        <select id="whatIfHour">
+                            <option value="">Select hour</option>
+                            <!-- Hours will be added by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatIfWorkingday">Working Day</label>
+                        <select id="whatIfWorkingday">
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatIfTemperature">Temperature (°C)</label>
+                        <input type="number" id="whatIfTemperature"
+                            min="-50" max="60" step="any"
+                            placeholder="Enter temperature">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatIfHumidity">Humidity (%)</label>
+                        <input type="number" id="whatIfHumidity"
+                            min="0" max="100" step="any"
+                            placeholder="Enter humidity">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatIfWindSpeed">Wind Speed (km/h)</label>
+                        <input type="number" id="whatIfWindSpeed"
+                            min="0" step="any"
+                            placeholder="Enter wind speed">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatIfWeatherSituation">Weather Situation</label>
+                        <select id="whatIfWeatherSituation">
+                            <option value="">Select weather</option>
+                            <option value="1">Clear / Few Clouds</option>
+                            <option value="2">Mist / Cloudy</option>
+                            <option value="3">Light Rain / Snow</option>
+                            <option value="4">Heavy Rain / Snow</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button class="nav-button" id="whatIfRunButton">
+                    Run What-if Simulation
+                </button>
+
+                <div class="capacity-result" id="whatIfResult" aria-live="polite">
+                    <p>Your simulation results will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- 3. ANALYTICS & MONITORING PAGE -->
+        <section class="dashboard-page" id="analytics">
+
+            <div class="dashboard-heading">
+
+                <p class="page-label">DATA INSIGHTS</p>
+
+                <h1>Analytics & Monitoring</h1>
+
+                <p>
+                    Explore demand patterns, prediction history
+                    and actual demand monitoring.
+                </p>
+
+            </div>
+
+            <div id="analyticsContent">
+                <p>Loading analytics workspace...</p>
+            </div>
+
+        </section>
+ 
+        <!-- 4. DEVELOPER PAGE -->
+        <section class="dashboard-page" id="developer">
+
+            <div class="dashboard-heading">
+                <p class="page-label">PROJECT INFORMATION</p>
+                <h1>Developer</h1>
+                <p>Learn about the technology and architecture behind Pedalpredict.</p>
+            </div>
+
+            <!-- ABOUT -->
+            <!-- ABOUT -->
+            <div class="developer-about">
+                <h2>About Pedalpredict</h2>
+                <p>
+                    Pedalpredict is a Smart Mobility Demand Forecasting and
+                    Capacity Allocation system designed to predict bike-sharing
+                    demand using historical data, weather conditions and machine learning.
+                </p>
+                <p>
+                    It helps identify demand patterns, analyze peak hours and
+                    support better bike-sharing capacity planning.
+                </p>
+            </div>
+            <!-- TECHNOLOGY STACK -->
+            <div class="developer-section">
+                <div class="developer-section-heading">
+                    <h2>Technology Stack</h2>
+                    <p>Technologies used to develop the application</p>
+                </div>
+
+                <div class="developer-tech-grid">
+
+                    <div class="developer-tech-card">
+                        <h3>Frontend</h3>
+                        <p>HTML5, CSS3, JavaScript, Chart.js</p>
+                    </div>
+
+                    <div class="developer-tech-card">
+                        <h3>Backend</h3>
+                        <p>Python, FastAPI</p>
+                    </div>
+
+                    <div class="developer-tech-card">
+                        <h3>Machine Learning</h3>
+                        <p>Scikit-learn, Pandas, NumPy</p>
+                    </div>
+
+                    <div class="developer-tech-card">
+                        <h3>Database</h3>
+                        <p>MySQL, SQLAlchemy</p>
+                    </div>
+
+                    <div class="developer-tech-card">
+                        <h3>Weather Integration</h3>
+                        <p>Open-Meteo API</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SYSTEM ARCHITECTURE -->
+            <div class="developer-section">
+                <div class="developer-section-heading">
+                    <h2>System Architecture</h2>
+                    <p>How the different components communicate</p>
+                </div>
+
+                <div class="developer-architecture">
+
+                    <div class="architecture-layer">
+                        <span class="architecture-number">01</span>
+                        <div>
+                            <h3>Frontend Layer</h3>
+                            <p>HTML, CSS, JavaScript and Chart.js</p>
+                            <p>Displays predictions, analytics and dashboards.</p>
+                        </div>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-layer">
+                        <span class="architecture-number">02</span>
+                        <div>
+                            <h3>Backend Layer</h3>
+                            <p>Python and FastAPI</p>
+                            <p>Handles API requests and coordinates application services.</p>
+                        </div>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-layer">
+                        <span class="architecture-number">03</span>
+                        <div>
+                            <h3>Processing Layer</h3>
+                            <p>Machine Learning and Weather Service</p>
+                            <p>Generates demand predictions and demand categories.</p>
+                        </div>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-layer">
+                        <span class="architecture-number">04</span>
+                        <div>
+                            <h3>Database Layer</h3>
+                            <p>MySQL and SQLAlchemy</p>
+                            <p>Stores prediction history, weather records and monitoring data.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MACHINE LEARNING MODELS -->
+            <div class="developer-section">
+                <div class="developer-section-heading">
+                    <h2>Machine Learning Models</h2>
+                    <p>Two models work together in the prediction pipeline</p>
+                </div>
+
+                <div class="developer-model-grid">
+
+                    <div class="developer-model-card">
+                        <h3>Random Forest Regressor</h3>
+                        <p>
+                            Predicts numerical bike rental demand using historical
+                            demand patterns, time and weather-related features.
+                        </p>
+                        <span class="developer-model-tag">Demand Prediction</span>
+                    </div>
+
+                    <div class="developer-model-card">
+                        <h3>K-Means Clustering</h3>
+                        <p>
+                            Classifies predicted demand into demand categories
+                            based on the clustering model.
+                        </p>
+                        <span class="developer-model-tag">Demand Classification</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- API AND DATABASE INTEGRATION -->
+            <div class="developer-section">
+                <div class="developer-section-heading">
+                    <h2>API & Database Integration</h2>
+                    <p>How Pedalpredict connects its services and stores information</p>
+                </div>
+
+                
+                <div class="developer-tech-grid developer-integration-grid">
+
+                    <div class="developer-tech-card">
+                        <h3>FastAPI Integration</h3>
+                        <p>
+                            Connects the frontend with backend services and handles
+                            predictions, capacity planning, what-if simulations,
+                            history, analytics and monitoring.
+                        </p>
+                    </div>
+
+                    <div class="developer-tech-card">
+                        <h3>Weather API</h3>
+                        <p>
+                            Open-Meteo provides weather information used by the
+                            demand prediction process.
+                        </p>
+                    </div>
+
+                    <div class="developer-tech-card">
+                        <h3>MySQL Database</h3>
+                        <p>
+                            SQLAlchemy manages database operations. MySQL stores
+                            prediction history, weather records, capacity recommendations,
+                            simulations and monitoring records.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROJECT WORKFLOW -->
+            <div class="developer-section">
+                <div class="developer-section-heading">
+                    <h2>Project Workflow</h2>
+                    <p>From user input to demand insights</p>
+                </div>
+
+                <div class="developer-workflow">
+
+                    <div class="workflow-step">
+                        <span>01</span>
+                        <h3>Input Collection</h3>
+                        <p>Collect date, time and weather information.</p>
+                    </div>
+
+                    <div class="workflow-step">
+                        <span>02</span>
+                        <h3>Data Processing</h3>
+                        <p>Prepare input features for machine learning.</p>
+                    </div>
+
+                    <div class="workflow-step">
+                        <span>03</span>
+                        <h3>Demand Prediction</h3>
+                        <p>Random Forest predicts bike rental demand.</p>
+                    </div>
+
+                    <div class="workflow-step">
+                        <span>04</span>
+                        <h3>Demand Classification</h3>
+                        <p>K-Means identifies the demand category.</p>
+                    </div>
+
+                    <div class="workflow-step">
+                        <span>05</span>
+                        <h3>Storage & Visualization</h3>
+                        <p>Save results and display insights on the dashboard.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
