@@ -1,4 +1,6 @@
+
 import requests
+import time
 
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -16,6 +18,10 @@ WEATHER_TIMEZONE = "America/New_York"
 # Washington, D.C. coordinates
 LATITUDE = 38.9072
 LONGITUDE = -77.0369
+
+# Weather cache: 30 minutes
+WEATHER_CACHE = {}
+CACHE_DURATION = 1800
 
 
 def convert_weather_code(weather_code):
@@ -42,7 +48,6 @@ def convert_weather_code(weather_code):
     return 2
 
 
-
 def get_hourly_weather(selected_date: date):
     """
     Retrieve hourly weather data for Washington, D.C.
@@ -51,7 +56,20 @@ def get_hourly_weather(selected_date: date):
     - Forecast API for today and future dates.
     - Forecast API past_days for recent historical dates.
     - Historical API for older dates.
+
+    Weather results are cached for 30 minutes.
     """
+
+    # Check whether cached weather is available
+    cache_key = selected_date.isoformat()
+    current_time = time.monotonic()
+
+    if cache_key in WEATHER_CACHE:
+        cached_records, cached_time = WEATHER_CACHE[cache_key]
+
+        if current_time - cached_time < CACHE_DURATION:
+            print("Using cached weather data.")
+            return cached_records
 
     today = datetime.now(
         ZoneInfo(WEATHER_TIMEZONE)
@@ -140,6 +158,14 @@ def get_hourly_weather(selected_date: date):
                 "Try manual weather input."
             )
 
+        # Save successful result in cache
+        WEATHER_CACHE[cache_key] = (
+            weather_records,
+            time.monotonic()
+        )
+
+        print("Weather data retrieved and cached.")
+
         return weather_records
 
     except requests.RequestException as error:
@@ -158,19 +184,15 @@ def get_manual_weather(
     Create a weather record using manually entered values.
     """
 
-    # Validate humidity
     if not 0 <= humidity_pct <= 100:
         raise ValueError("Humidity must be between 0 and 100.")
 
-    # Validate wind speed
     if wind_speed_kmh < 0:
         raise ValueError("Wind speed cannot be negative.")
 
-    # Validate temperature
     if not -50 <= temperature_c <= 60:
         raise ValueError("Temperature must be between -50 and 60°C.")
 
-    # Validate weather category
     if weather_situation not in [1, 2, 3, 4]:
         raise ValueError(
             "Weather situation must be between 1 and 4."
@@ -181,4 +203,4 @@ def get_manual_weather(
         "humidity_pct": float(humidity_pct),
         "wind_speed_kmh": float(wind_speed_kmh),
         "weather_situation": int(weather_situation)
-    }        
+    }
